@@ -1,0 +1,441 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans)}
+.wrap{display:grid;grid-template-columns:180px 1fr 340px;height:700px;border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden;background:var(--color-background-tertiary)}
+.sidebar{background:var(--color-background-primary);border-right:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;overflow:hidden}
+.sb-brand{padding:14px 12px 12px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.sb-logo{font-size:13px;font-weight:500;color:var(--color-text-primary);display:flex;align-items:center;gap:6px}
+.sb-logo-dot{width:22px;height:22px;background:#1DBF73;border-radius:5px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:11px;font-weight:700;flex-shrink:0}
+.sb-sub{font-size:10px;color:var(--color-text-tertiary);margin-top:2px}
+.sb-sec{font-size:9px;text-transform:uppercase;letter-spacing:.7px;color:var(--color-text-tertiary);padding:10px 12px 3px}
+.nav{display:flex;align-items:center;gap:7px;padding:7px 12px;cursor:pointer;font-size:12px;color:var(--color-text-secondary);border-left:2px solid transparent;transition:all .12s}
+.nav:hover{background:var(--color-background-secondary);color:var(--color-text-primary)}
+.nav.on{background:var(--color-background-info);color:var(--color-text-info);border-left-color:var(--color-text-info);font-weight:500}
+.nav i{font-size:14px}
+.bcnt{background:#1DBF73;color:#fff;font-size:9px;font-weight:700;padding:1px 5px;border-radius:8px;margin-left:auto}
+.mid{display:flex;flex-direction:column;overflow:hidden}
+.topbar{background:var(--color-background-primary);border-bottom:0.5px solid var(--color-border-tertiary);padding:10px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0}
+.tb-title{font-size:13px;font-weight:500}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:var(--border-radius-md);border:0.5px solid var(--color-border-secondary);background:transparent;color:var(--color-text-primary);font-size:12px;cursor:pointer;font-family:var(--font-sans);transition:all .12s}
+.btn:hover{background:var(--color-background-secondary)}
+.btn-g{background:#1DBF73;border-color:#1DBF73;color:#fff;font-weight:500}
+.btn-g:hover{background:#17a862;border-color:#17a862}
+.btn-info{background:var(--color-background-info);border-color:var(--color-border-info);color:var(--color-text-info)}
+.btn-success{background:var(--color-background-success);border-color:var(--color-border-success);color:var(--color-text-success);font-weight:500}
+.btn-danger{background:var(--color-background-danger);border-color:var(--color-border-danger);color:var(--color-text-danger)}
+.btn-xs{padding:3px 8px;font-size:11px}
+.content{flex:1;overflow-y:auto;padding:14px}
+.metrics{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.mc{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px}
+.ml{font-size:10px;color:var(--color-text-tertiary);text-transform:uppercase;letter-spacing:.4px;margin-bottom:2px}
+.mv{font-size:20px;font-weight:500}
+.ocard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:10px 12px;cursor:pointer;transition:all .12s;margin-bottom:7px}
+.ocard:hover{border-color:var(--color-border-secondary)}
+.ocard.sel{border-color:var(--color-border-info);background:var(--color-background-info)}
+.o-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:3px}
+.o-id{font-size:10px;font-family:var(--font-mono);color:var(--color-text-secondary)}
+.o-name{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.o-gig{font-size:11px;color:var(--color-text-secondary);margin-top:1px}
+.o-meta{display:flex;gap:8px;margin-top:6px}
+.o-mi{font-size:10px;color:var(--color-text-tertiary)}
+.badge{font-size:10px;font-weight:500;padding:2px 7px;border-radius:8px}
+.b-new{background:var(--color-background-warning);color:var(--color-text-warning)}
+.b-prog{background:var(--color-background-info);color:var(--color-text-info)}
+.b-rev{background:#f3e8ff;color:#6b21a8}
+.b-done{background:var(--color-background-success);color:var(--color-text-success)}
+.detail{background:var(--color-background-primary);border-left:0.5px solid var(--color-border-tertiary);display:flex;flex-direction:column;overflow:hidden}
+.d-empty{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--color-text-tertiary);gap:6px;font-size:12px}
+.d-header{padding:12px 14px;border-bottom:0.5px solid var(--color-border-tertiary);flex-shrink:0}
+.d-name{font-size:14px;font-weight:500;margin-bottom:1px}
+.d-sub{font-size:11px;color:var(--color-text-secondary)}
+.tabs{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);overflow-x:auto;flex-shrink:0}
+.tab{padding:8px 10px;font-size:11px;font-weight:500;cursor:pointer;color:var(--color-text-tertiary);border-bottom:2px solid transparent;white-space:nowrap;transition:all .12s}
+.tab:hover{color:var(--color-text-primary)}
+.tab.on{color:var(--color-text-info);border-bottom-color:var(--color-text-info)}
+.tbody{flex:1;overflow-y:auto;padding:14px}
+.fl{font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:3px;display:block;text-transform:uppercase;letter-spacing:.3px}
+input,select,textarea{width:100%;padding:6px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);background:var(--color-background-primary);color:var(--color-text-primary);font-size:12px;font-family:var(--font-sans)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#1DBF73;box-shadow:0 0 0 2px rgba(29,191,115,.12)}
+textarea{resize:vertical;min-height:60px;line-height:1.5}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.fg{margin-bottom:10px}
+.star{font-size:16px;cursor:pointer;color:var(--color-border-secondary);transition:color .1s}
+.star.on{color:#f59e0b}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:5px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.srow:last-child{border-bottom:none}
+.slbl{font-size:11px;color:var(--color-text-primary)}
+.stip{font-size:10px;color:var(--color-text-tertiary)}
+.ssec{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;margin-bottom:10px}
+.ni{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:8px 10px;margin-bottom:7px}
+.nd{font-size:10px;color:var(--color-text-tertiary);margin-bottom:2px}
+.nt{font-size:12px;line-height:1.4}
+.ci{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.ci:last-child{border-bottom:none}
+.ci input[type=checkbox]{width:13px;height:13px;margin-top:1px;flex-shrink:0;accent-color:#1DBF73}
+.ci label{cursor:pointer;line-height:1.3}
+.ci label.dn{text-decoration:line-through;color:var(--color-text-tertiary)}
+.ai-box{background:var(--color-background-info);border:0.5px solid var(--color-border-info);border-radius:var(--border-radius-md);padding:10px;font-size:12px;line-height:1.6;white-space:pre-wrap;margin-top:8px;max-height:160px;overflow-y:auto;color:var(--color-text-primary)}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--color-border-secondary);border-top-color:#1DBF73;border-radius:50%;animation:spin .6s linear infinite;vertical-align:-2px;margin-right:5px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.alert{padding:8px 10px;border-radius:var(--border-radius-md);font-size:11px;line-height:1.5;margin-bottom:10px}
+.a-y{background:var(--color-background-warning);color:var(--color-text-warning);border:0.5px solid var(--color-border-warning)}
+.a-b{background:var(--color-background-info);color:var(--color-text-info);border:0.5px solid var(--color-border-info)}
+.a-r{background:var(--color-background-danger);color:var(--color-text-danger);border:0.5px solid var(--color-border-danger)}
+.a-g{background:var(--color-background-success);color:var(--color-text-success);border:0.5px solid var(--color-border-success)}
+.score-sum{text-align:center;padding:10px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.modal-bg{position:absolute;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:50;border-radius:var(--border-radius-lg)}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);padding:20px;width:380px;max-height:90%;overflow-y:auto;border:0.5px solid var(--color-border-secondary)}
+.modal-title{font-size:14px;font-weight:500;margin-bottom:14px}
+.empty{text-align:center;padding:40px 14px;color:var(--color-text-tertiary);font-size:12px}
+.sec-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.sec-t{font-size:12px;font-weight:500}
+hr{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:12px 0}
+.pbar{height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.pbar-fill{height:100%;background:#1DBF73;transition:width .3s}
+</style>
+
+<h2 class="sr-only">Fiverr order agent — full dashboard with sidebar, order list, and detail panel</h2>
+
+<div class="wrap" style="position:relative" id="app">
+
+<div class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-logo"><div class="sb-logo-dot">F</div>Order Agent</div>
+    <div class="sb-sub">pamu_niro</div>
+  </div>
+  <div class="sb-sec">Menu</div>
+  <div class="nav on" id="n-dash" onclick="gv('dash')"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</div>
+  <div class="nav" id="n-orders" onclick="gv('orders')"><i class="ti ti-list-check" aria-hidden="true"></i>Active orders<span class="bcnt" id="bcnt" style="display:none">0</span></div>
+  <div class="nav" id="n-done" onclick="gv('done')"><i class="ti ti-circle-check" aria-hidden="true"></i>Completed</div>
+  <div class="sb-sec">Tools</div>
+  <div class="nav" id="n-ai" onclick="gv('ai')"><i class="ti ti-robot" aria-hidden="true"></i>AI messages</div>
+  <div class="nav" id="n-tips" onclick="gv('tips')"><i class="ti ti-bulb" aria-hidden="true"></i>Fiverr tips</div>
+  <div class="nav" id="n-gigs" onclick="gv('gigs')"><i class="ti ti-tag" aria-hidden="true"></i>My gigs</div>
+</div>
+
+<div class="mid">
+  <div class="topbar">
+    <span class="tb-title" id="ptitle">Dashboard</span>
+    <button class="btn btn-g" onclick="openModal()"><i class="ti ti-plus" aria-hidden="true" style="font-size:12px"></i>New order</button>
+  </div>
+  <div class="content" id="mc"></div>
+</div>
+
+<div class="detail" id="dp">
+  <div class="d-empty" id="de"><i class="ti ti-file-text" style="font-size:28px;opacity:.3" aria-hidden="true"></i><span>Select an order</span></div>
+  <div id="di" style="display:none;flex-direction:column;height:100%;overflow:hidden"></div>
+</div>
+
+<div id="modarea"></div>
+</div>
+
+<script>
+const SK='fva4';
+let S={orders:[],gigs:[{id:'g1',name:'Logo Design',cat:'logo'},{id:'g2',name:'Brand Guide + Style Manual',cat:'brand'}],sel:null,view:'dash',tab:'info'};
+function ld(){try{const r=localStorage.getItem(SK);if(r){const p=JSON.parse(r);S.orders=p.orders||[];S.gigs=p.gigs||S.gigs;}}catch(e){}}
+function sv(){try{localStorage.setItem(SK,JSON.stringify({orders:S.orders,gigs:S.gigs}));}catch(e){}}
+ld();
+
+function gv(v){
+  S.view=v;S.sel=null;
+  document.querySelectorAll('.nav').forEach(n=>n.classList.remove('on'));
+  const el=document.getElementById('n-'+v);if(el)el.classList.add('on');
+  const tt={dash:'Dashboard',orders:'Active orders',done:'Completed',ai:'AI messages',tips:'Fiverr tips',gigs:'My gigs'};
+  document.getElementById('ptitle').textContent=tt[v]||v;
+  closeD();rm();ub();
+}
+function ub(){
+  const n=S.orders.filter(o=>o.status!=='completed').length;
+  const el=document.getElementById('bcnt');if(el){el.textContent=n;el.style.display=n>0?'':'none';}
+}
+
+function rm(){
+  const c=document.getElementById('mc');
+  if(S.view==='dash')c.innerHTML=dash();
+  else if(S.view==='orders')c.innerHTML=list(false);
+  else if(S.view==='done')c.innerHTML=list(true);
+  else if(S.view==='ai')c.innerHTML=aiPage();
+  else if(S.view==='tips')c.innerHTML=tipsPage();
+  else if(S.view==='gigs')c.innerHTML=gigsPage();
+}
+
+function dash(){
+  const ac=S.orders.filter(o=>o.status!=='completed');
+  const dn=S.orders.filter(o=>o.status==='completed');
+  const ov=ac.filter(o=>o.deadline&&new Date(o.deadline)<new Date());
+  const sc=dn.filter(o=>o.scores&&Object.keys(o.scores).length>0);
+  const avg=sc.length?(sc.reduce((a,o)=>{const v=Object.values(o.scores);return a+v.reduce((x,y)=>x+y,0)/v.length;},0)/sc.length).toFixed(1):'—';
+  const cc=avg!=='—'?(avg>=4?'var(--color-text-success)':avg>=3?'var(--color-text-warning)':'var(--color-text-danger)'):'var(--color-text-primary)';
+  return `<div class="metrics">
+    <div class="mc"><div class="ml">Active</div><div class="mv" style="color:var(--color-text-info)">${ac.length}</div></div>
+    <div class="mc"><div class="ml">Completed</div><div class="mv" style="color:var(--color-text-success)">${dn.length}</div></div>
+    <div class="mc"><div class="ml">Overdue</div><div class="mv" style="color:${ov.length?'var(--color-text-danger)':'var(--color-text-success)'}">${ov.length}</div></div>
+    <div class="mc"><div class="ml">Avg score</div><div class="mv" style="color:${cc}">${avg}</div></div>
+  </div>
+  ${ov.length?`<div class="alert a-r" style="margin-bottom:10px"><i class="ti ti-alert-triangle" style="font-size:12px;margin-right:4px;vertical-align:-1px" aria-hidden="true"></i><strong>${ov.length} order${ov.length>1?'s':''}  overdue</strong> — contact client now</div>`:''}
+  <div class="alert a-b"><i class="ti ti-info-circle" style="font-size:12px;margin-right:4px;vertical-align:-1px" aria-hidden="true"></i>Respond to messages within 1 hour to protect your response rate.</div>
+  <div class="sec-hdr"><span class="sec-t">Recent orders</span><button class="btn btn-xs" onclick="gv('orders')">View all</button></div>
+  ${ac.length===0?`<div class="empty"><i class="ti ti-inbox" style="font-size:28px;display:block;margin-bottom:6px;opacity:.3" aria-hidden="true"></i>No active orders<br><button class="btn btn-g" style="margin-top:10px" onclick="openModal()">+ Add order</button></div>`:ac.slice(0,4).map(oc).join('')}`;
+}
+
+function si(s){return{new:['b-new','New'],in_progress:['b-prog','In progress'],revision:['b-rev','Revision'],completed:['b-done','Done']}[s]||['b-new','New'];}
+function oc(o){
+  const[cls,lbl]=si(o.status);
+  const ov=o.deadline&&new Date(o.deadline)<new Date()&&o.status!=='completed';
+  const dl=o.deadline?Math.ceil((new Date(o.deadline)-new Date())/86400000):null;
+  return `<div class="ocard${S.sel===o.id?' sel':''}" onclick="so('${o.id}')">
+    <div class="o-top"><span class="o-id">${o.oid?'#'+o.oid:'—'}</span><span class="badge ${cls}">${lbl}</span></div>
+    <div class="o-name">${o.client||'Unknown'}</div>
+    <div class="o-gig">${o.gig||'—'}</div>
+    <div class="o-meta">${o.budget?`<span class="o-mi">£${o.budget}</span>`:''}${o.deadline?`<span class="o-mi" style="${ov?'color:var(--color-text-danger)':''}">${ov?'⚠ Overdue':dl>0?dl+'d left':'Due today'}</span>`:''}</div>
+  </div>`;
+}
+
+function list(done){
+  const os=done?S.orders.filter(o=>o.status==='completed'):S.orders.filter(o=>o.status!=='completed');
+  if(!os.length)return `<div class="empty"><i class="ti ti-folder-open" style="font-size:28px;display:block;margin-bottom:6px;opacity:.3" aria-hidden="true"></i>No ${done?'completed':'active'} orders${!done?`<br><button class="btn btn-g" style="margin-top:10px" onclick="openModal()">+ New order</button>`:''}</div>`;
+  return os.map(oc).join('');
+}
+
+function aiPage(){
+  const gopts=S.gigs.map(g=>`<option>${g.name}</option>`).join('');
+  return `<div class="fg"><label class="fl">Message type</label>
+    <select id="sa-t">
+      <option value="welcome">Welcome + clarifying questions</option>
+      <option value="update">Progress update</option>
+      <option value="revision">Revision acknowledgement</option>
+      <option value="delivery">Delivery message</option>
+      <option value="followup">Post-delivery review request</option>
+      <option value="cancel">Cancellation (LATTE method)</option>
+      <option value="late">Late delivery apology</option>
+    </select></div>
+  <div class="fr" style="margin-bottom:10px">
+    <div class="fg" style="margin:0"><label class="fl">Client</label><input type="text" id="sa-cl" placeholder="Alex"></div>
+    <div class="fg" style="margin:0"><label class="fl">Gig</label><select id="sa-gi">${gopts}</select></div>
+  </div>
+  <div class="fg"><label class="fl">Context / brief</label><textarea id="sa-cx" placeholder="Describe the project or situation..."></textarea></div>
+  <button class="btn btn-g" style="width:100%;justify-content:center" onclick="genSA()"><i class="ti ti-sparkles" style="font-size:12px" aria-hidden="true"></i>Generate message</button>
+  <div id="sa-out" style="margin-top:10px"></div>
+  <hr>
+  <div class="alert a-y">Keep all communication within Fiverr. Never share personal contact details or accept off-platform payments.</div>`;
+}
+
+function tipsPage(){
+  const t=[
+    ['⚡','Client satisfaction',['Ask clarifying questions before starting — never assume','Deliver something that exceeds what was asked','Share a draft early for feedback','Add a small bonus to surprise clients']],
+    ['💬','Effective communication',['Respond within 1 hour — boosts your score directly','Confirm the brief before you start','Send a halfway progress update','Warm, professional tone always']],
+    ['🕊️','Conflict-free orders',['Be crystal clear on what\'s included in each package','LATTE method for issues: Listen, Acknowledge, Take action, Thank, Explain','Offer alternatives before accepting cancellations','Never let disputes sit unresolved']],
+    ['⏰','On-time delivery',['Add 20% buffer to every deadline','Use extension requests early, never late','Alert clients immediately if you foresee a delay','Break work into daily milestones']],
+    ['💎','Value for money',['List exactly what\'s included at each tier','Provide source files + properly named exports','Deliver in a professional handover','Educate clients on why quality design takes time']],
+    ['🚫','Policy reminders',['Never communicate outside Fiverr','Never accept off-platform payment — instant ban risk','No fake reviews or keyword stuffing','Report buyer violations promptly']]
+  ];
+  return t.map(([ic,tt,li])=>`<div style="background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:12px;margin-bottom:8px">
+    <div style="font-size:12px;font-weight:500;margin-bottom:6px">${ic} ${tt}</div>
+    <ul style="list-style:none;padding:0">${li.map(l=>`<li style="font-size:11px;color:var(--color-text-secondary);padding:2px 0 2px 12px;position:relative;line-height:1.4"><span style="position:absolute;left:0;color:#1DBF73;font-weight:700">✓</span>${l}</li>`).join('')}</ul>
+  </div>`).join('');
+}
+
+function gigsPage(){
+  return `<div>${S.gigs.map(g=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:9px 12px;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-md);margin-bottom:7px"><span style="font-size:13px;font-weight:500">${g.name}</span><span class="badge b-prog">${g.cat}</span></div>`).join('')}</div>
+  <button class="btn" style="margin-top:4px" onclick="ag()"><i class="ti ti-plus" style="font-size:12px" aria-hidden="true"></i>Add gig</button>`;
+}
+function ag(){const n=prompt('Gig name:');if(!n||!n.trim())return;const c=prompt('Category:','custom')||'custom';S.gigs.push({id:'g'+Date.now(),name:n.trim(),cat:c.trim()});sv();rm();}
+
+function so(id){S.sel=id;S.tab='info';rm();showD(id);}
+function closeD(){S.sel=null;document.getElementById('de').style.display='';const di=document.getElementById('di');di.style.display='none';di.innerHTML='';}
+function showD(id){
+  const o=S.orders.find(x=>x.id===id);if(!o)return;
+  document.getElementById('de').style.display='none';
+  const di=document.getElementById('di');di.style.display='flex';
+  di.innerHTML=shell(o);rt(o);
+}
+function shell(o){
+  const ov=o.deadline&&new Date(o.deadline)<new Date()&&o.status!=='completed';
+  return `<div class="d-header">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+      <code style="font-size:10px;color:var(--color-text-tertiary)">${o.oid?'#'+o.oid:'no id'}</code>
+      <div style="display:flex;gap:5px">
+        ${o.status!=='completed'?`<button class="btn btn-success btn-xs" onclick="mkDone('${o.id}')"><i class="ti ti-check" style="font-size:11px" aria-hidden="true"></i>Close</button>`:`<span class="badge b-done" style="padding:3px 8px">Completed</span>`}
+        <button class="btn btn-danger btn-xs" onclick="delO('${o.id}')"><i class="ti ti-trash" style="font-size:11px" aria-hidden="true"></i></button>
+      </div>
+    </div>
+    <div class="d-name">${o.client||'Unknown'}</div>
+    <div class="d-sub">${o.gig||'—'}</div>
+    ${ov?`<div class="alert a-r" style="margin-top:8px;margin-bottom:0;font-size:10px"><i class="ti ti-alert-triangle" style="font-size:11px;margin-right:3px;vertical-align:-1px" aria-hidden="true"></i>Overdue — contact client</div>`:''}
+  </div>
+  <div class="tabs">
+    <div class="tab${S.tab==='info'?' on':''}" onclick="st('info')">Info</div>
+    <div class="tab${S.tab==='scores'?' on':''}" onclick="st('scores')">Scores</div>
+    <div class="tab${S.tab==='check'?' on':''}" onclick="st('check')">Checklist</div>
+    <div class="tab${S.tab==='notes'?' on':''}" onclick="st('notes')">Notes</div>
+    <div class="tab${S.tab==='ai'?' on':''}" onclick="st('ai')">AI msgs</div>
+  </div>
+  <div class="tbody" id="tb"></div>`;
+}
+function st(t){S.tab=t;const o=S.orders.find(x=>x.id===S.sel);if(o)rt(o);document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('on',el.textContent.trim().toLowerCase().startsWith(t==='check'?'check':t==='ai'?'ai':t)));}
+function rt(o){
+  const b=document.getElementById('tb');if(!b)return;
+  if(S.tab==='info')b.innerHTML=infoTab(o);
+  else if(S.tab==='scores')b.innerHTML=scoresTab(o);
+  else if(S.tab==='check')b.innerHTML=checkTab(o);
+  else if(S.tab==='notes')b.innerHTML=notesTab(o);
+  else if(S.tab==='ai')b.innerHTML=aiTab(o);
+}
+
+function infoTab(o){
+  const go=S.gigs.map(g=>`<option${o.gig===g.name?' selected':''}>${g.name}</option>`).join('');
+  const so2=[['new','New'],['in_progress','In progress'],['revision','Revision'],['completed','Completed']].map(([v,l])=>`<option value="${v}"${o.status===v?' selected':''}>${l}</option>`).join('');
+  return `<div class="fr fg">
+    <div><label class="fl">Order ID</label><input type="text" id="i-oid" value="${o.oid||''}" placeholder="FO-8321472"></div>
+    <div><label class="fl">Status</label><select id="i-st">${so2}</select></div>
+  </div>
+  <div class="fr fg">
+    <div><label class="fl">Client</label><input type="text" id="i-cl" value="${o.client||''}" placeholder="username"></div>
+    <div><label class="fl">Gig</label><select id="i-gi">${go}</select></div>
+  </div>
+  <div class="fr fg">
+    <div><label class="fl">Budget £</label><input type="number" id="i-bu" value="${o.budget||''}" placeholder="150"></div>
+    <div><label class="fl">Deadline</label><input type="date" id="i-dl" value="${o.deadline||''}"></div>
+  </div>
+  <div class="fg"><label class="fl">Client brief</label><textarea id="i-br" placeholder="Paste requirements...">${o.brief||''}</textarea></div>
+  <div class="fg"><label class="fl">Internal notes</label><textarea id="i-in" placeholder="Private notes...">${o.internal||''}</textarea></div>
+  <button class="btn btn-info" style="width:100%;justify-content:center" onclick="saveInfo('${o.id}')"><i class="ti ti-device-floppy" style="font-size:12px" aria-hidden="true"></i>Save changes</button>`;
+}
+
+function scoresTab(o){
+  const areas=[{k:'satisfaction',l:'Client satisfaction',t:'Did the client seem happy?'},{k:'communication',l:'Communication',t:'Responded promptly and clearly?'},{k:'conflict',l:'Conflict-free',t:'No disputes or escalations?'},{k:'delivery',l:'On-time delivery',t:'Delivered on or before deadline?'},{k:'value',l:'Value for money',t:'Client felt price matched quality?'}];
+  const sc=o.scores||{};const vals=Object.values(sc);
+  const avg=vals.length?(vals.reduce((a,b)=>a+b,0)/vals.length).toFixed(1):null;
+  const cc=avg?(avg>=4?'var(--color-text-success)':avg>=3?'var(--color-text-warning)':'var(--color-text-danger)'):'var(--color-text-primary)';
+  return `<div class="alert a-b" style="font-size:10px">Rate each area after completion to track your Fiverr success score.</div>
+  <div class="ssec">${areas.map(a=>`<div class="srow"><div><div class="slbl">${a.l}</div><div class="stip">${a.t}</div></div>
+    <div>${[1,2,3,4,5].map(n=>`<span class="star${(sc[a.k]||0)>=n?' on':''}" onclick="rs('${o.id}','${a.k}',${n})">★</span>`).join('')}</div>
+  </div>`).join('')}</div>
+  <div class="score-sum">${avg?`<div style="font-size:26px;font-weight:500;color:${cc}">${avg}</div><div style="font-size:11px;color:var(--color-text-secondary);margin-top:2px">${avg>=4?'Excellent!':avg>=3?'Room to improve':'Needs attention'}</div>`:`<div style="font-size:12px;color:var(--color-text-tertiary)">Rate the areas above</div>`}</div>`;
+}
+
+function checkTab(o){
+  const isL=!o.gig||o.gig.toLowerCase().includes('logo');
+  const defs=isL?['Logo SVG (primary)','Logo PNG transparent','Logo PDF','Dark version','Light/white version','Favicon 512×512','Source files','Invoice submitted','Review requested']:['Logo SVG','Brand guide PDF','Colour palette swatches','Typography spec','Pattern/texture assets','Mockups','Source files','Invoice submitted','Review requested'];
+  if(!o.check)o.check=defs.map(d=>({l:d,d:false}));
+  const dn=o.check.filter(c=>c.d).length;const pct=Math.round(dn/o.check.length*100);
+  return `<div style="display:flex;align-items:center;gap:8px;margin-bottom:12px"><div class="pbar" style="flex:1;margin-bottom:0"><div class="pbar-fill" style="width:${pct}%"></div></div><span style="font-size:11px;font-weight:500;color:var(--color-text-secondary)">${dn}/${o.check.length}</span></div>
+  ${o.check.map((item,i)=>`<div class="ci"><input type="checkbox" id="ck${i}" ${item.d?'checked':''} onchange="tc('${o.id}',${i})"><label for="ck${i}" class="${item.d?'dn':''}">${item.l}</label></div>`).join('')}
+  ${pct===100?`<div class="alert a-g" style="margin-top:10px"><i class="ti ti-check" style="font-size:11px;margin-right:3px;vertical-align:-1px" aria-hidden="true"></i>All done — ready to close!</div>`:''}`;
+}
+
+function notesTab(o){
+  const notes=o.notes||[];
+  return `<div class="fg"><textarea id="ni" placeholder="Log a message, update, or note..." style="min-height:60px"></textarea></div>
+  <button class="btn btn-xs" onclick="an('${o.id}')" style="margin-bottom:12px"><i class="ti ti-plus" style="font-size:11px" aria-hidden="true"></i>Add note</button>
+  ${notes.length===0?'<div style="font-size:11px;color:var(--color-text-tertiary);text-align:center;padding:10px">No notes yet</div>':''}
+  ${notes.slice().reverse().map(n=>`<div class="ni"><div class="nd">${n.date}</div><div class="nt">${n.text}</div></div>`).join('')}`;
+}
+
+function aiTab(o){
+  return `<div class="fg"><label class="fl">Message type</label>
+    <select id="at-t">
+      <option value="welcome">Welcome + clarifying questions</option>
+      <option value="update">Progress update</option>
+      <option value="revision">Revision acknowledgement</option>
+      <option value="delivery">Delivery message</option>
+      <option value="followup">Post-delivery review request</option>
+      <option value="cancel">Cancellation (LATTE)</option>
+      <option value="late">Late delivery apology</option>
+    </select></div>
+  <div class="fg"><label class="fl">Extra context</label><textarea id="at-cx" placeholder="Anything specific to mention..." style="min-height:50px"></textarea></div>
+  <button class="btn btn-g" style="width:100%;justify-content:center" onclick="genO('${o.id}')"><i class="ti ti-sparkles" style="font-size:12px" aria-hidden="true"></i>Generate message</button>
+  <div id="at-out" style="margin-top:10px"></div>
+  <hr>
+  <div class="alert a-y" style="margin-bottom:0;font-size:10px">Keep all comms on Fiverr. Never share personal details.</div>`;
+}
+
+function saveInfo(id){
+  const o=S.orders.find(x=>x.id===id);if(!o)return;
+  const g=eid=>{const el=document.getElementById(eid);return el?el.value:'';};
+  o.oid=g('i-oid');o.status=g('i-st');o.client=g('i-cl');o.gig=g('i-gi');o.budget=g('i-bu');o.deadline=g('i-dl');o.brief=g('i-br');o.internal=g('i-in');
+  sv();rm();showD(id);
+  const b=document.querySelector('[onclick^="saveInfo"]');if(b){const t=b.innerHTML;b.innerHTML='✓ Saved!';setTimeout(()=>b.innerHTML=t,1500);}
+}
+function rs(id,key,val){const o=S.orders.find(x=>x.id===id);if(!o)return;if(!o.scores)o.scores={};o.scores[key]=val;sv();rt(o);}
+function tc(id,i){const o=S.orders.find(x=>x.id===id);if(!o||!o.check)return;o.check[i].d=!o.check[i].d;sv();rt(o);}
+function an(id){
+  const o=S.orders.find(x=>x.id===id);if(!o)return;
+  const el=document.getElementById('ni');if(!el||!el.value.trim())return;
+  if(!o.notes)o.notes=[];
+  o.notes.push({text:el.value.trim(),date:new Date().toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})});
+  sv();rt(o);
+}
+function mkDone(id){
+  const o=S.orders.find(x=>x.id===id);if(!o)return;
+  if(!confirm('Mark as completed?'))return;
+  o.status='completed';o.completedAt=new Date().toISOString();sv();rm();showD(id);ub();
+}
+function delO(id){
+  if(!confirm('Delete this order?'))return;
+  S.orders=S.orders.filter(x=>x.id!==id);sv();closeD();rm();ub();
+}
+
+function openModal(){
+  const go=S.gigs.map(g=>`<option>${g.name}</option>`).join('');
+  const d=new Date();d.setDate(d.getDate()+7);
+  document.getElementById('modarea').innerHTML=`<div class="modal-bg" onclick="if(event.target===this)cm()">
+    <div class="modal">
+      <div class="modal-title"><i class="ti ti-clipboard-plus" style="font-size:14px;margin-right:6px;vertical-align:-1px" aria-hidden="true"></i>New order</div>
+      <div class="fr fg"><div><label class="fl">Order ID</label><input type="text" id="m-oid" placeholder="FO-8321472"></div>
+        <div><label class="fl">Client</label><input type="text" id="m-cl" placeholder="username"></div></div>
+      <div class="fr fg"><div><label class="fl">Gig</label><select id="m-gi">${go}</select></div>
+        <div><label class="fl">Budget £</label><input type="number" id="m-bu" placeholder="150"></div></div>
+      <div class="fg"><label class="fl">Deadline</label><input type="date" id="m-dl" value="${d.toISOString().split('T')[0]}"></div>
+      <div class="fg"><label class="fl">Client brief</label><textarea id="m-br" placeholder="Paste requirements..."></textarea></div>
+      <div style="display:flex;gap:8px;margin-top:14px">
+        <button class="btn btn-g" onclick="co()" style="flex:1;justify-content:center">Create order</button>
+        <button class="btn" onclick="cm()">Cancel</button>
+      </div>
+    </div>
+  </div>`;
+}
+function cm(){document.getElementById('modarea').innerHTML='';}
+function co(){
+  const g=id=>{const el=document.getElementById(id);return el?el.value:'';};
+  const o={id:'o'+Date.now(),oid:g('m-oid'),client:g('m-cl'),gig:g('m-gi'),budget:g('m-bu'),deadline:g('m-dl'),brief:g('m-br'),status:'new',created:new Date().toISOString(),notes:[],scores:{},check:null};
+  S.orders.unshift(o);sv();cm();gv('orders');so(o.id);ub();
+}
+
+const MP={welcome:'Warm welcome. Thank them. Ask: main goal, target audience, style preferences/references, how files will be used.',update:'Friendly progress update. State current stage. Set expectation for next milestone.',revision:'Acknowledge revision warmly. Paraphrase feedback to confirm understanding. Give revised timeline.',delivery:'Present completed work confidently. Explain key decisions. List files included. Ask for acceptance.',followup:'Polite follow-up 2-3 days after. Check satisfaction. Gently mention a review would help. Thank them.',cancel:'LATTE: Listen (acknowledge concern), Acknowledge (validate), Take action (offer alternative), Thank, Explain.',late:'Sincere apology. Give specific new delivery date. Brief reason. Reassure quality. Thank for patience.'};
+
+async function callAI(p){
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,messages:[{role:'user',content:p}]})});
+    const d=await r.json();return d.content?.[0]?.text||null;
+  }catch(e){return null;}
+}
+function mkP(type,client,gig,brief,ctx){
+  return `You are Pamu, a professional London-based Fiverr freelancer specialising in logo design and brand guides. Write a Fiverr inbox message.\nType: ${type}\nGuidance: ${MP[type]||''}\nClient: ${client||'the client'}\nGig: ${gig||'logo design'}\nBrief: ${brief||'Not provided'}\nContext: ${ctx||'None'}\nRules: under 150 words, warm but professional, never ask to communicate outside Fiverr, never share personal contacts, align with Fiverr success score, end with clear call to action. Message body only.`;
+}
+async function genO(oid){
+  const o=S.orders.find(x=>x.id===oid);if(!o)return;
+  const type=document.getElementById('at-t')?.value||'welcome';
+  const ctx=document.getElementById('at-cx')?.value||'';
+  const out=document.getElementById('at-out');
+  out.innerHTML=`<div style="font-size:11px;color:var(--color-text-secondary);padding:6px"><span class="spin"></span>Generating...</div>`;
+  const msg=await callAI(mkP(type,o.client,o.gig,o.brief,ctx));
+  out.innerHTML=msg?`<div class="ai-box">${msg}</div><div style="margin-top:6px"><button class="btn btn-xs" onclick="cp(this)"><i class="ti ti-copy" style="font-size:11px" aria-hidden="true"></i>Copy</button></div>`:`<div class="alert a-r">Could not generate. Try again.</div>`;
+}
+async function genSA(){
+  const type=document.getElementById('sa-t')?.value||'welcome';
+  const cl=document.getElementById('sa-cl')?.value||'';
+  const gi=document.getElementById('sa-gi')?.value||'';
+  const cx=document.getElementById('sa-cx')?.value||'';
+  const out=document.getElementById('sa-out');
+  out.innerHTML=`<div style="font-size:11px;color:var(--color-text-secondary);padding:6px"><span class="spin"></span>Generating...</div>`;
+  const msg=await callAI(mkP(type,cl,gi,cx,''));
+  out.innerHTML=msg?`<div class="ai-box">${msg}</div><div style="margin-top:6px"><button class="btn btn-xs" onclick="cp(this)"><i class="ti ti-copy" style="font-size:11px" aria-hidden="true"></i>Copy</button></div>`:`<div class="alert a-r">Could not generate. Try again.</div>`;
+}
+function cp(btn){
+  const box=btn.closest('div').previousElementSibling;
+  if(box){navigator.clipboard.writeText(box.textContent).then(()=>{const t=btn.innerHTML;btn.innerHTML='✓ Copied!';setTimeout(()=>btn.innerHTML=t,2000);});}
+}
+
+rm();ub();
+</script>
